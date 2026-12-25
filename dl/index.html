@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="day">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="description" content="Orange 最新版下载直达：自动检测微信/QQ/iOS/Android 环境并提示最佳安装方式。" />
+  <meta name="theme-color" content="#F5EFE6" id="metaThemeColor" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="下载 Orange · 最新版 v1.31.1" />
+  <meta property="og:description" content="本地优先的个人生活记录票根册。扫码或点开直接获取最新安卓安装包，支持覆盖升级。" />
+  <meta property="og:image" content="https://txc1224.github.io/orange-site/assets/og-cover.png" />
+  <meta property="og:url" content="https://txc1224.github.io/orange-site/dl/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="下载 Orange · 把每一天收成一张票根" />
+  <meta name="twitter:description" content="最新安卓安装包直达，覆盖升级不丢记录。" />
+  <meta name="twitter:image" content="https://txc1224.github.io/orange-site/assets/og-cover.png" />
+  <title>下载 Orange · 最新版</title>
+  <link rel="icon" type="image/png" href="../assets/favicon.png" />
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
+  <link rel="stylesheet" href="../styles.css?v=6b31075b" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav-pill" aria-label="下载页导航">
+      <a class="brand-link" href="../">
+        <img class="brand-icon" src="../assets/plush-orange.webp" alt="Orange 毛绒橙子图标" width="34" height="34" />
+        <span class="brand-wordmark">
+          <span class="brand-name">Orange</span>
+          <span class="brand-tag">下载直达</span>
+        </span>
+      </a>
+      <div class="nav-controls">
+        <a class="icon-toggle" href="../guide/" title="查看上手指南">
+          <span class="toggle-label" style="display:inline;">指南</span>
+        </a>
+        <button id="btnThemeToggle" class="icon-toggle" type="button" aria-pressed="false" title="切换日场 / 夜场">
+          <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+          <span class="toggle-label" id="themeLabel">切夜场</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container dl-shell">
+    <div id="uaBanner" class="ua-banner" hidden></div>
+
+    <div class="dl-card">
+      <img class="dl-mascot" src="../assets/plush-orange.webp" alt="Orange 毛绒橙子" width="76" height="76" />
+      <div class="hero-badges" style="justify-content:center;">
+        <span class="pill-badge version-pill tnum">
+          <span class="live-dot loading" id="liveDot" aria-hidden="true"></span>
+          <span id="versionText">最新版 v1.31.1</span>
+        </span>
+        <span class="pill-badge" id="envBadge">自动检测设备…</span>
+      </div>
+
+      <h1 class="dl-title">下载 Orange</h1>
+      <p class="dl-sub">
+        本地优先的个人生活记录：记账、橙子助手、影视动漫墙与手帐。<br />
+        安卓新版可直接覆盖安装，手机里的记录不会丢。
+      </p>
+
+      <div class="dl-actions">
+        <a
+          id="btnDownload"
+          class="btn btn-primary btn-download"
+          href="https://qsragxvsrsuctqfkarfg.supabase.co/functions/v1/orange-latest"
+          rel="noopener"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          <span>下载安卓版</span>
+          <span class="btn-download-meta tnum" id="downloadBtnVer">v1.31.1</span>
+        </a>
+        <button id="btnCopy" class="btn btn-outline" type="button">复制下载链接</button>
+      </div>
+
+      <div class="dl-qr-row">
+        <div class="qr-frame">
+          <img src="../assets/qr-download.svg" alt="Orange 下载二维码" width="74" height="74" />
+        </div>
+        <div class="dl-qr-text">
+          <strong>电脑打开的？用手机扫码直达</strong>
+          <p>微信扫码若拦截安装包，点右上角「在浏览器中打开」即可。</p>
+        </div>
+      </div>
+
+      <div class="dl-links">
+        <a href="../assets/orange-share-poster.png" download="Orange-分享海报.png">保存分享海报 →</a>
+        <a href="../guide/">新手上手指南 →</a>
+        <a href="../privacy/">隐私协议与数据说明 →</a>
+        <a href="../guide/#ios">iPhone 7 天重签说明 →</a>
+        <a href="../#changelog">版本更新日志 →</a>
+      </div>
+    </div>
+  </main>
+
+  <div class="modal-backdrop" id="wechatModal" role="dialog" aria-modal="true" aria-labelledby="wechatTitle">
+    <div class="wechat-arrow" aria-hidden="true">点右上角 ••• 在浏览器打开 ↗</div>
+    <div class="modal-sheet">
+      <h3 id="wechatTitle">微信 / QQ 内暂不支持直接下载</h3>
+      <p>
+        请点右上角 <strong>•••</strong>，选择<strong>「在默认浏览器中打开」</strong>后再下载安装包；也可以复制链接粘贴到浏览器里打开。
+      </p>
+      <div class="modal-actions">
+        <button id="btnWechatCopy" class="btn btn-primary" type="button">复制下载链接</button>
+        <button id="btnCloseWechat" class="btn btn-outline" type="button">知道了</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      const SUPABASE_BASE = 'https://qsragxvsrsuctqfkarfg.supabase.co';
+      const LATEST_JSON_URL = `${SUPABASE_BASE}/storage/v1/object/public/orange-downloads/latest.json`;
+      const DOWNLOAD_ENTRY_URL = `${SUPABASE_BASE}/functions/v1/orange-latest`;
+      const $ = (id) => document.getElementById(id);
+      let toastTimer = null;
+
+      function showToast(msg) {
+        const el = $('toast');
+        el.textContent = msg;
+        el.classList.add('is-visible');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('is-visible'), 2200);
+      }
+
+      // Theme sync
+      function applyTheme(t) {
+        const theme = t === 'night' ? 'night' : 'day';
+        const isNight = theme === 'night';
+        document.documentElement.setAttribute('data-theme', theme);
+        const meta = $('metaThemeColor');
+        if (meta) meta.setAttribute('content', isNight ? '#120E0C' : '#F5EFE6');
+        $('btnThemeToggle').setAttribute('aria-pressed', String(isNight));
+        $('themeLabel').textContent = isNight ? '切日场' : '切夜场';
+        $('themeIcon').innerHTML = isNight
+          ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>'
+          : '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>';
+        try { localStorage.setItem('orange-site-theme', theme); } catch (_) {}
+      }
+      let saved = 'day';
+      try {
+        saved = localStorage.getItem('orange-site-theme')
+          || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'day');
+      } catch (_) {}
+      applyTheme(saved);
+      $('btnThemeToggle').addEventListener('click', () => {
+        applyTheme(document.documentElement.getAttribute('data-theme') === 'night' ? 'day' : 'night');
+      });
+
+      // UA detection (support ?ua=wechat|ios|android for quick QA)
+      const ua = navigator.userAgent || '';
+      const params = new URLSearchParams(window.location.search);
+      const forced = params.get('ua');
+      const isWeChatOrQQ = forced === 'wechat' || /MicroMessenger|MQQBrowser|\bQQ\//i.test(ua);
+      const isIOS = forced === 'ios' || (/iPhone|iPad|iPod/i.test(ua) && !/Android/i.test(ua));
+      const isAndroid = forced === 'android' || /Android/i.test(ua);
+
+      const banner = $('uaBanner');
+      const envBadge = $('envBadge');
+      if (isWeChatOrQQ) {
+        envBadge.textContent = '微信 / QQ 内置浏览器';
+        banner.hidden = false;
+        banner.className = 'ua-banner is-warn';
+        banner.innerHTML = '<strong>当前在微信 / QQ 内打开：</strong>内置浏览器会拦截 APK 下载，请点右上角 <strong>••• → 在默认浏览器中打开</strong>。';
+        $('wechatModal').classList.add('is-open');
+      } else if (isIOS) {
+        envBadge.textContent = 'iOS 设备';
+        banner.hidden = false;
+        banner.className = 'ua-banner is-info';
+        banner.innerHTML = '<strong>检测到 iPhone / iPad：</strong>iOS 版暂未上架 App Store，目前面向亲友使用免费个人签名安装（每 7 天续签）。<a href="../guide/#ios">查看 iOS 安装与重签步骤 →</a>';
+      } else if (isAndroid) {
+        envBadge.textContent = 'Android 设备';
+      } else {
+        envBadge.textContent = '桌面浏览器';
+      }
+
+      $('btnDownload').addEventListener('click', (e) => {
+        if (isWeChatOrQQ) {
+          e.preventDefault();
+          $('wechatModal').classList.add('is-open');
+        }
+      });
+      $('btnCloseWechat').addEventListener('click', () => $('wechatModal').classList.remove('is-open'));
+      $('wechatModal').addEventListener('click', (e) => {
+        if (e.target === $('wechatModal')) $('wechatModal').classList.remove('is-open');
+      });
+
+      async function copyLink() {
+        try {
+          await navigator.clipboard.writeText(DOWNLOAD_ENTRY_URL);
+          showToast('下载链接已复制，请粘贴到浏览器打开');
+        } catch (_) {
+          const input = document.createElement('input');
+          input.value = DOWNLOAD_ENTRY_URL;
+          document.body.appendChild(input);
+          input.select();
+          document.execCommand('copy');
+          input.remove();
+          showToast('下载链接已复制');
+        }
+      }
+      $('btnCopy').addEventListener('click', copyLink);
+      $('btnWechatCopy').addEventListener('click', copyLink);
+
+      // Live latest.json sync
+      fetch(LATEST_JSON_URL, { cache: 'no-store' })
+        .then((r) => (r.ok ? r.json() : Promise.reject(new Error('bad status'))))
+        .then((data) => {
+          const ver = String(data.version || '').trim().replace(/^v/i, '');
+          if (ver) {
+            $('versionText').textContent = `最新版 v${ver}`;
+            $('downloadBtnVer').textContent = `v${ver}`;
+            document.title = `下载 Orange · 最新版 v${ver}`;
+          }
+          $('liveDot').classList.remove('loading');
+        })
+        .catch(() => {
+          $('liveDot').classList.remove('loading');
+        });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="day">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="description" content="Orange 新手上手指南：安卓安装与更新、获取 DeepSeek/GLM/TMDB 密钥、iPhone 免费签名 7 天重签步骤、备份与家庭账本。" />
+  <meta name="theme-color" content="#F5EFE6" id="metaThemeColor" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Orange 上手指南 · 安装、配密钥、iOS 重签与同步" />
+  <meta property="og:description" content="面向小圈子家人朋友的 3 分钟快速上手手册：装好即用，记录默认只留在你手机里。" />
+  <meta property="og:image" content="https://txc1224.github.io/orange-site/assets/og-cover.png" />
+  <meta property="og:url" content="https://txc1224.github.io/orange-site/guide/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Orange 上手指南" />
+  <meta name="twitter:description" content="安卓安装、AI 与 TMDB 密钥配置、iPhone 7 天重签与家庭账本邀请码。" />
+  <meta name="twitter:image" content="https://txc1224.github.io/orange-site/assets/og-cover.png" />
+  <title>上手指南 · Orange</title>
+  <link rel="icon" type="image/png" href="../assets/favicon.png" />
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
+  <link rel="stylesheet" href="../styles.css?v=6b31075b" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav-pill" aria-label="指南导航">
+      <a class="brand-link" href="../">
+        <img class="brand-icon" src="../assets/plush-orange.webp" alt="Orange 毛绒橙子图标" width="34" height="34" />
+        <span class="brand-wordmark">
+          <span class="brand-name">Orange</span>
+          <span class="brand-tag">上手指南</span>
+        </span>
+      </a>
+
+      <div class="nav-links">
+        <a href="#android">安卓安装</a>
+        <a href="#keys">配置密钥</a>
+        <a href="#ios">iPhone 重签</a>
+        <a href="#sync">备份与家庭</a>
+      </div>
+
+      <div class="nav-controls">
+        <a class="icon-toggle" href="../dl/" title="下载最新版">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          <span class="toggle-label">下载</span>
+        </a>
+        <button id="btnThemeToggle" class="icon-toggle" type="button" aria-pressed="false" title="切换日场 / 夜场">
+          <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+          <span class="toggle-label" id="themeLabel">切夜场</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="subpage-hero">
+      <div class="hero-badges">
+        <a class="pill-badge" href="../" style="text-decoration:none;">← 返回官网首页</a>
+        <span class="pill-badge version-pill">3 分钟快速上手</span>
+      </div>
+      <h1 class="subpage-title">第一次用 Orange，看这一页就够了</h1>
+      <p class="subpage-desc">
+        不接广告、不托管你的密钥、记录默认只留在你自己手机上。下面按 4 个常见环节整理好了最短步骤和避坑提醒。
+      </p>
+      <div class="guide-toc" role="navigation" aria-label="章节跳转">
+        <a class="guide-toc-pill" href="#android">1. 安卓安装与更新</a>
+        <a class="guide-toc-pill" href="#keys">2. AI 与 TMDB 密钥</a>
+        <a class="guide-toc-pill" href="#ios">3. iPhone 7 天重签</a>
+        <a class="guide-toc-pill" href="#sync">4. 备份、同步与家庭账本</a>
+        <a class="guide-toc-pill" href="#faq">常见问题</a>
+      </div>
+    </section>
+
+    <div class="guide-sections">
+      <!-- 1. 安卓安装与更新 -->
+      <article id="android" class="guide-panel">
+        <div class="guide-panel-head">
+          <span class="step-idx">1</span>
+          <div>
+            <h2>安卓手机 / 平板安装与覆盖更新</h2>
+            <p>支持主流 Android 手机与平板（无 GMS 华为平板同样可用）。</p>
+          </div>
+        </div>
+        <ol class="guide-ol">
+          <li>打开 <a href="../dl/">下载直达页</a>；如果在微信 / QQ 里打开，先点右上角 <strong>••• → 在浏览器中打开</strong>。</li>
+          <li>下载完成后点击安装包。首次安装时系统会提示「允许安装未知来源应用」，勾选允许即可。</li>
+          <li>若手机提示风险/纯净模式，选择「继续安装」或按机型提示完成安全验证（小圈子自用签名，未上架应用商店）。</li>
+          <li><strong>日常升级直接覆盖安装即可</strong>：打开 App →「设置 → 关于 Orange → 检查更新」，本地记录、草稿与密钥全部保留不丢。</li>
+        </ol>
+        <div class="guide-callout">
+          <strong>快捷记账小技巧：</strong>安卓下拉控制中心可添加「Orange 快记」磁贴，长按桌面图标也能直达记一笔；从相册或微信把小票图片「分享 → Orange」，打开后点击「识别」才会上传给模型。
+        </div>
+      </article>
+
+      <!-- 2. 获取与填写密钥 -->
+      <article id="keys" class="guide-panel">
+        <div class="guide-panel-head">
+          <span class="step-idx">2</span>
+          <div>
+            <h2>获取并填入 AI 与 TMDB 密钥（仅存本机）</h2>
+            <p>Orange 不做服务端密钥代理，每个人填自己的凭据，直接存进系统钥匙串。</p>
+          </div>
+        </div>
+        <div class="guide-grid-2">
+          <div class="guide-mini-card">
+            <h3>AI 记账与橙子对话（二选一）</h3>
+            <ul>
+              <li><strong>DeepSeek</strong>：在 DeepSeek 开放平台申请 API Key；App 内进入「设置 → AI 助手与记账 → DeepSeek」粘贴即可。</li>
+              <li><strong>智谱 GLM 套餐</strong>：使用 Coding Plan 套餐密钥，切到「GLM 套餐」填进对应框里；两家密钥分开保存，切换不串。</li>
+              <li><strong>不填也能用</strong>：手动记账、预算、时间线、影视/动漫墙和手帐全部完整可用。</li>
+            </ul>
+          </div>
+          <div class="guide-mini-card">
+            <h3>影视墙搜片（TMDB 令牌）</h3>
+            <ul>
+              <li>登录 TMDB 官网 → 账户设置 → API，复制 <strong>API Read Access Token（长串 Bearer 令牌）</strong>。</li>
+              <li>在 App 内打开「设置 → 凭据 → TMDB 访问令牌」粘贴保存。</li>
+              <li>默认使用直连可用的 <code>api.tmdb.org</code>，中文片名按大陆、新加坡、台湾、香港顺序回退。</li>
+            </ul>
+          </div>
+        </div>
+        <div class="guide-callout">
+          <strong>排查提示：</strong>如果填完连不上，先打开「设置 → 连接诊断」一键测速，能直接看出是密钥填错还是网络域名不通。
+        </div>
+      </article>
+
+      <!-- 3. iPhone 免费签名 7 天重签 -->
+      <article id="ios" class="guide-panel">
+        <div class="guide-panel-head">
+          <span class="step-idx">3</span>
+          <div>
+            <h2>iPhone 免费 Personal Team 签名与 7 天重签</h2>
+            <p>目前暂不上架 App Store / TestFlight，面向身边家人朋友使用免费个人签名安装。</p>
+          </div>
+        </div>
+        <ol class="guide-ol">
+          <li>首次安装需连接电脑（Xcode 或常用重签工具），用你自己的免费 Apple ID 对安装包签名并装入手机。</li>
+          <li>装好后到 iPhone「设置 → 通用 → VPN 与设备管理」信任对应的开发者证书，再打开 Orange。</li>
+          <li><strong>每 7 天需要重签一次</strong>：直接用同一个 Bundle ID 覆盖安装即可，<strong>不要先卸载 App</strong>，这样本机记录、照片和密钥都会完整保留。</li>
+          <li><strong>已知差异：</strong>免费个人账号签不了 App Group，因此 iOS 版暂不含桌面小组件；但手帐存图、账本、影视/动漫墙和橙子助手核心体验均可用。</li>
+          <li><strong>敲一敲快记：</strong>iPhone 可配合「设置 → 辅助功能 → 触控 → 轻点背面」+ 快捷指令触发截屏识图记账。</li>
+        </ol>
+      </article>
+
+      <!-- 4. 备份、同步与家庭账本 -->
+      <article id="sync" class="guide-panel">
+        <div class="guide-panel-head">
+          <span class="step-idx">4</span>
+          <div>
+            <h2>本地备份、跨设备同步与家庭账本</h2>
+            <p>不登录时一切只存本机；登录后只同步到项目自己的私有数据库。</p>
+          </div>
+        </div>
+        <div class="guide-grid-2">
+          <div class="guide-mini-card">
+            <h3>跨设备同步 &amp; 备份 Zip</h3>
+            <ul>
+              <li>在「设置 → 账号与同步」登录同一账号，手机和平板会自动同步账本、影视/动漫墙、手帐（含私有桶照片）与订阅收藏。</li>
+              <li>定期在「设置 → 备份与恢复」导出 Zip 备份包，换机或清理前留一份更安心。</li>
+              <li><strong>AI 密钥和 MCP Token 不会进备份包，也不会上传云端。</strong></li>
+            </ul>
+          </div>
+          <div class="guide-mini-card">
+            <h3>家庭账本（独立于个人账）</h3>
+            <ul>
+              <li>户主在家庭账本页生成 <strong>24 小时一次性邀请码</strong> 发给家人。</li>
+              <li>家人打开家庭账本粘贴口令即可加入共同记账，和各自的个人账本完全隔离。</li>
+              <li>涉及金额的地方在开启「小眼睛」打码后，展示与导出图都会同步隐藏。</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- 5. 常见问题 -->
+      <article id="faq" class="guide-panel">
+        <div class="guide-panel-head">
+          <span class="step-idx">?</span>
+          <div>
+            <h2>常见问题（FAQ）</h2>
+            <p>遇到卡顿或疑问先看这里。</p>
+          </div>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>覆盖安装新版后，我以前的记账和手帐会丢吗？</summary>
+            <p>不会。安卓直接覆盖安装、iOS 用同一 Bundle ID 重签覆盖，数据库与本地照片都会完整保留。<strong>切记不要先卸载再装</strong>，卸载会清空未同步或未备份的本机数据。</p>
+          </details>
+          <details class="faq-item">
+            <summary>为什么发给橙子的小票没有自动入账？</summary>
+            <p>这是刻意设计的安全原则：AI 只负责打印「待确认草稿票根」，必须由你核对金额与分类后亲手点击「入账」，才会真正写入账本。</p>
+          </details>
+          <details class="faq-item">
+            <summary>换了新的 AI 密钥，或者想恢复橙子内置默认配置怎么办？</summary>
+            <p>密钥在「设置 → AI 助手与记账」直接覆盖保存即可立即生效。如果开启了远程橙子配置且想退回内置默认，打开「设置 → 橙子配置」，开启「仅使用内置默认」或点「恢复内置默认」。</p>
+          </details>
+          <details class="faq-item">
+            <summary>在微信里扫码点下载没反应？</summary>
+            <p>微信内置浏览器会拦截 APK 安装包下载。请点右上角 <strong>•••</strong> 选择「在默认浏览器中打开」，或者先用 <a href="../dl/">下载直达页</a> 复制链接到浏览器打开。</p>
+          </details>
+        </div>
+      </article>
+    </div>
+
+    <div class="guide-bottom-cta">
+      <a class="btn btn-primary" href="../dl/">去下载最新版</a>
+      <a class="btn btn-outline" href="../">返回官网首页</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="../assets/plush-orange.webp" alt="" width="28" height="28" />
+        <span><strong>Orange</strong> · 个人生活记录票根册</span>
+      </div>
+      <div class="footer-meta">
+        小圈子自用 · <a href="../" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">首页</a> · <a href="../privacy/" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">隐私协议</a> · <a href="../dl/" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">下载页</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const btn = document.getElementById('btnThemeToggle');
+      const label = document.getElementById('themeLabel');
+      const icon = document.getElementById('themeIcon');
+      const meta = document.getElementById('metaThemeColor');
+      function applyTheme(t) {
+        const theme = t === 'night' ? 'night' : 'day';
+        const isNight = theme === 'night';
+        document.documentElement.setAttribute('data-theme', theme);
+        if (meta) meta.setAttribute('content', isNight ? '#120E0C' : '#F5EFE6');
+        btn.setAttribute('aria-pressed', String(isNight));
+        label.textContent = isNight ? '切日场' : '切夜场';
+        icon.innerHTML = isNight
+          ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>'
+          : '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>';
+        try { localStorage.setItem('orange-site-theme', theme); } catch (_) {}
+      }
+      let saved = 'day';
+      try {
+        saved = localStorage.getItem('orange-site-theme')
+          || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'day');
+      } catch (_) {}
+      applyTheme(saved);
+      btn.addEventListener('click', () => {
+        applyTheme(document.documentElement.getAttribute('data-theme') === 'night' ? 'day' : 'night');
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="day">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="description" content="Orange —— 本地优先的个人生活记录：记账、橙子助手、时间线、影视动漫墙与手帐，把每一天收成一张票根。" />
+  <meta name="theme-color" content="#F5EFE6" id="metaThemeColor" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Orange · 把每一天，收成一张票根" />
+  <meta property="og:description" content="本地优先的个人生活记录：记账、橙子助手、时间线、影视动漫墙与手帐。AI 只打草稿，亲手撕票才入账。" />
+  <meta property="og:image" content="https://txc1224.github.io/orange-site/assets/og-cover.png" />
+  <meta property="og:url" content="https://txc1224.github.io/orange-site/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Orange · 把每一天，收成一张票根" />
+  <meta name="twitter:description" content="本地优先的个人生活记录：记账、橙子助手、影视动漫墙与手帐。" />
+  <meta name="twitter:image" content="https://txc1224.github.io/orange-site/assets/og-cover.png" />
+  <title>Orange · 把每一天，收成一张票根</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <link rel="stylesheet" href="styles.css?v=6b31075b" />
+</head>
+<body>
+  <!-- 顶部导航 -->
+  <header class="site-header">
+    <nav class="nav-pill" aria-label="页面导航">
+      <a class="brand-link" href="#top">
+        <img class="brand-icon" src="assets/plush-orange.webp" alt="Orange 毛绒橙子图标" width="34" height="34" />
+        <span class="brand-wordmark">
+          <span class="brand-name">Orange</span>
+          <span class="brand-tag">生活记录票根册</span>
+        </span>
+      </a>
+
+      <div class="nav-links">
+        <a href="#features">核心体验</a>
+        <a href="#principles">隐私理念</a>
+        <a href="guide/">上手指南</a>
+        <a href="#changelog">更新日志</a>
+      </div>
+
+      <div class="nav-controls">
+        <button
+          id="btnMaskToggle"
+          class="icon-toggle"
+          type="button"
+          aria-pressed="false"
+          title="切换全局小眼睛（金额打码）"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
+            <circle cx="12" cy="12" r="3" />
+          </svg>
+          <span class="toggle-label" id="maskLabel">小眼睛</span>
+        </button>
+
+        <button
+          id="btnThemeToggle"
+          class="icon-toggle"
+          type="button"
+          aria-pressed="false"
+          title="切换日场奶油毡 / 夜场午夜可可"
+        >
+          <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+          <span class="toggle-label" id="themeLabel">切夜场</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top" class="container">
+    <!-- 1. 首屏 Hero -->
+    <section class="hero" aria-labelledby="heroHeading">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-badges">
+            <span class="pill-badge version-pill tnum" id="versionBadge">
+              <span class="live-dot loading" id="liveDot" aria-hidden="true"></span>
+              <span id="versionText">最新版 v1.31.1</span>
+            </span>
+            <span class="pill-badge">安卓手机 &amp; 平板</span>
+          </div>
+
+          <h1 id="heroHeading" class="hero-title">
+            把每一天，<br />收成一张<span class="accent-word">票根</span>。
+          </h1>
+
+          <p class="hero-desc">
+            一个装下每天生活的小角落——记账、看过的电影番剧、随手写的手帐全部串在一起。
+            说一句话或拍张小票，橙子先帮你打好草稿，你亲手撕票才记账；所有记录默认只留在你手机里。
+          </p>
+
+          <div class="hero-actions">
+            <a
+              id="btnDownloadApk"
+              class="btn btn-primary btn-download"
+              href="https://qsragxvsrsuctqfkarfg.supabase.co/functions/v1/orange-latest"
+              rel="noopener"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              <span>下载安卓版</span>
+              <span class="btn-download-meta tnum" id="downloadBtnVer">v1.31.1</span>
+            </a>
+
+            <button id="btnOpenQr" class="btn btn-outline" type="button">
+              扫码安装
+            </button>
+
+            <a class="btn btn-outline" href="guide/">
+              上手指南
+            </a>
+          </div>
+
+          <p class="hero-note">
+            <span>有新版可直接覆盖升级，数据不丢</span>
+            <span>小圈子自用 · 填好自己的 AI 密钥即可识票对话</span>
+            <span>iOS 暂未上架商店</span>
+          </p>
+        </div>
+
+        <!-- 右侧：互动票根展示台 -->
+        <div class="hero-stage">
+          <div class="mascot-bar">
+            <button
+              id="btnMascot"
+              class="mascot-btn"
+              type="button"
+              aria-label="戳一下毛绒橙子"
+            >
+              <img src="assets/plush-orange.webp" alt="3D 毛绒橙子主角" width="72" height="72" />
+            </button>
+            <div class="mascot-speech">
+              <p class="mascot-speech-line" id="mascotSpeech">嗨，我是橙子。点我一下试试果冻弹跳 🍊</p>
+              <p class="mascot-speech-hint">右上角可切换「日场奶油毡 / 夜场午夜可可」与「小眼睛打码」</p>
+            </div>
+          </div>
+
+          <!-- 实时联动月票 Hero -->
+          <div class="month-ticket" aria-label="月度账本票根预览">
+            <div class="month-ticket-top">
+              <div class="month-ticket-head">
+                <span class="month-chip tnum">12 月 · 月度票根</span>
+                <button id="btnHeroEye" class="month-eye-btn" type="button" aria-pressed="false">
+                  <span id="heroEyeText">隐藏金额</span>
+                </button>
+              </div>
+              <div class="month-amount-label">本月支出（下方试玩撕票会实时更新）</div>
+              <p class="month-amount tnum" id="heroMonthTotal" data-amount="2684.50">¥ 2,684.50</p>
+              <div class="month-budget-row tnum">
+                <span>月度预算 ¥ 4,000</span>
+                <span id="heroBudgetPct">已用 67%</span>
+              </div>
+              <div class="budget-track" aria-hidden="true">
+                <div class="budget-fill" id="heroBudgetBar" style="width: 67%"></div>
+              </div>
+            </div>
+
+            <div class="ticket-perf" aria-hidden="true">
+              <div class="ticket-perf-line"></div>
+            </div>
+
+            <div class="month-ticket-stub">
+              <div class="month-ticket-stats tnum">
+                <span id="heroTxCount">已记 42 笔</span>
+                <span>日均 <strong id="heroDailyAvg" data-amount="122.02">¥ 122.02</strong></span>
+              </div>
+              <span class="mono">NO. 2026-12</span>
+            </div>
+          </div>
+
+          <!-- 扫码下载票根 -->
+          <div class="qr-card" id="downloadQrCard">
+            <div class="qr-frame">
+              <img src="assets/qr-download.svg" alt="扫码下载 Orange 最新安卓安装包" width="74" height="74" />
+            </div>
+            <div class="qr-info">
+              <p class="qr-title">手机扫码，直达最新版</p>
+              <p class="qr-desc">
+                同一个二维码永远指向最新安装包，以后出新版不用重新换码。
+              </p>
+              <div class="qr-actions">
+                <button id="btnCopyLink" class="btn btn-subtle" type="button">复制下载链接</button>
+                <button id="btnWechatPreview" class="btn btn-subtle" type="button">微信打开提示</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 四大核心能力（交互式票根画廊） -->
+    <section id="features" class="section" aria-labelledby="featuresHeading">
+      <div class="section-head">
+        <div>
+          <h2 id="featuresHeading" class="section-title">一个入口，四面生活镜子</h2>
+          <p class="section-sub">账本、橙子、墙与手帐共享同一份生活记录——下面每张票都可以直接点着体验。</p>
+        </div>
+      </div>
+
+      <div class="pillars-grid">
+        <!-- 模块 1：账本与撕票入账 -->
+        <article class="pillar-card">
+          <div class="pillar-head">
+            <img class="pillar-plush" src="assets/plush-ledger.webp" alt="账本毛绒图标" width="54" height="54" />
+            <div>
+              <span class="pillar-kicker kicker-orange">账本 · 家庭账本</span>
+              <h3 class="pillar-title">说一句话，撕票才入账</h3>
+            </div>
+          </div>
+          <p class="pillar-desc">
+            售票处支持口语输入、拍小票或选付款截图，AI 先打印待确认票根；支持月度与分类预算八成提醒、周期账单提醒，以及与个人账完全隔离的在线家庭账本。
+          </p>
+
+          <div class="demo-stage">
+            <div class="chip-row" role="group" aria-label="选择一句口语试玩记账">
+              <button class="demo-chip active" type="button" data-draft="0">咖啡 18 微信</button>
+              <button class="demo-chip" type="button" data-draft="1">沙丘2 电影票 68</button>
+              <button class="demo-chip" type="button" data-draft="2">午饭拉面 34 支付宝</button>
+            </div>
+
+            <div class="draft-ticket" id="draftTicket">
+              <div class="draft-body">
+                <div class="draft-top">
+                  <span class="draft-meta mono" id="draftSerial">DRAFT · #043</span>
+                  <span class="draft-meta" id="draftTime">今天 14:20</span>
+                </div>
+                <div class="draft-main">
+                  <span class="draft-name">
+                    <img id="draftIcon" src="assets/plush-food.webp" alt="" width="24" height="24" />
+                    <span id="draftTitle">拿铁咖啡</span>
+                  </span>
+                  <span class="draft-amount tnum" id="draftAmount" data-amount="-18.00">−¥ 18.00</span>
+                </div>
+                <div class="draft-sub" id="draftMeta">餐饮 · 微信</div>
+                <div class="draft-stamp" aria-hidden="true">已入账</div>
+              </div>
+
+              <div class="draft-stub-wrap">
+                <div class="ticket-perf on-paper" aria-hidden="true">
+                  <div class="ticket-perf-line"></div>
+                </div>
+                <div class="draft-stub">
+                  <span class="draft-stub-hint">AI 草稿 · 确认无误后撕票</span>
+                  <button id="btnTearTicket" class="btn-tear" type="button">撕票入账</button>
+                </div>
+              </div>
+
+              <div class="draft-reset-bar">
+                <span>已归入 12 月账本，上方月票已同步更新</span>
+                <button id="btnResetDraft" class="btn btn-subtle" type="button">再来一张</button>
+              </div>
+            </div>
+
+            <div class="pillar-foot">
+              <span class="micro-tag">最多 9 图批量记账</span>
+              <span class="micro-tag">微信/支付宝账单导入</span>
+              <span class="micro-tag">账户一键平账</span>
+              <span class="micro-tag">家庭账本邀请码</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 模块 2：橙子 AI 助手 -->
+        <article class="pillar-card">
+          <div class="pillar-head">
+            <img class="pillar-plush" src="assets/plush-orange.webp" alt="橙子助手毛绒图标" width="54" height="54" />
+            <div>
+              <span class="pillar-kicker kicker-orange">橙子 · 中央助手</span>
+              <h3 class="pillar-title">查账、翻墙、挑收藏，都找它</h3>
+            </div>
+          </div>
+          <p class="pillar-desc">
+            坐在底栏正中，记账、查账、看预算、搜片、翻手帐和逛稍后再看全在一个对话里。常见月度汇总只在本机算，不把明细发给云端模型；小眼睛开启时自动遮蔽账本回答。
+          </p>
+
+          <div class="demo-stage">
+            <div class="chip-row" role="group" aria-label="切换橙子对话场景">
+              <button class="demo-chip active" type="button" data-chat="0">这个月吃饭花了多少？</button>
+              <button class="demo-chip" type="button" data-chat="1">翻翻去年今日写了啥</button>
+              <button class="demo-chip" type="button" data-chat="2">从稍后再看挑一条</button>
+            </div>
+
+            <div class="chat-box">
+              <div class="chat-user" id="chatQuestion">这个月吃饭花了多少？</div>
+              <div class="chat-assistant">
+                <img class="chat-avatar" src="assets/plush-orange.webp" alt="" width="34" height="34" />
+                <div class="chat-bubble">
+                  <div id="chatAnswer"></div>
+                  <span class="chat-badge" id="chatBadge">纯本地账本汇总 · 未上传明细</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="pillar-foot">
+              <span class="micro-tag">27 个本机工具</span>
+              <span class="micro-tag">今日简报票根</span>
+              <span class="micro-tag">主题复盘长卡</span>
+              <span class="micro-tag">DeepSeek / 智谱 GLM</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 模块 3：时间线 · 影视墙 · 动漫墙 -->
+        <article class="pillar-card">
+          <div class="pillar-head">
+            <img class="pillar-plush" src="assets/plush-life.webp" alt="影视票毛绒图标" width="54" height="54" />
+            <div>
+              <span class="pillar-kicker kicker-sage">时间线 · 影视墙 · 动漫墙</span>
+              <h3 class="pillar-title">追剧追番与生活日历同屏</h3>
+            </div>
+          </div>
+          <p class="pillar-desc">
+            影视和动漫都能直接搜中文片名，按「想看 / 在追 / 看过」排好，每周追番日历一眼看清哪天更新。标为看过自动收进生活时间线，每天带着当天天气、节假日和「去年今日」。
+          </p>
+
+          <div class="demo-stage">
+            <div class="chip-row" role="group" aria-label="切换生活视图">
+              <button class="demo-chip sage active" type="button" data-shelf="watching">在追进度</button>
+              <button class="demo-chip sage" type="button" data-shelf="done">看过盖章</button>
+              <button class="demo-chip sage" type="button" data-shelf="timeline">生活时间线</button>
+            </div>
+
+            <div class="media-ticket" id="mediaDemo">
+              <!-- 动态渲染 -->
+            </div>
+
+            <div class="pillar-foot">
+              <span class="micro-tag">中文搜片与评分</span>
+              <span class="micro-tag">每周追番日历</span>
+              <span class="micro-tag">天气与法定节假日</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 模块 4：手帐与装饰 -->
+        <article class="pillar-card">
+          <div class="pillar-head">
+            <img class="pillar-plush" src="assets/plush-journal.webp" alt="手帐毛绒图标" width="54" height="54" />
+            <div>
+              <span class="pillar-kicker kicker-butter">手帐 · 装饰与长图</span>
+              <h3 class="pillar-title">日记、贴纸涂鸦与票根联动</h3>
+            </div>
+          </div>
+          <p class="pillar-desc">
+            支持 5 套新建模板、51 枚立体贴纸、多色手画涂鸦与照片排版；一篇手帐可以直接挂上那天的观影记录和电影票款，点「存成图片」保存进相册 Orange 相簿。
+          </p>
+
+          <div class="demo-stage">
+            <div class="chip-row" role="group" aria-label="切换手帐模板样式">
+              <button class="demo-chip butter active" type="button" data-tpl="clean">清爽模板</button>
+              <button class="demo-chip butter" type="button" data-tpl="tape">胶带模板</button>
+              <button class="demo-chip butter" type="button" data-tpl="dots">点点模板</button>
+            </div>
+
+            <div class="journal-ticket" id="journalDemo">
+              <div class="journal-date mono">2026·12·21 · 周日 · 晴 12°C</div>
+              <h4 class="journal-title">冬至前夜的晚场电影</h4>
+              <p class="journal-body">
+                散场出来风很凉，顺手在楼下买了杯热拿铁。把今天的票根和短评收在同一页，周末算圆满啦。
+              </p>
+              <div class="journal-links">
+                <span class="linked-stub movie">🎬 沙丘 2 · ★★★★★</span>
+                <span class="linked-stub expense tnum">
+                  🧾 电影票 <span data-amount="68.00">¥ 68.00</span>
+                </span>
+              </div>
+            </div>
+
+            <div class="pillar-foot">
+              <span class="micro-tag">51 枚立体贴纸</span>
+              <span class="micro-tag">时光照片墙</span>
+              <span class="micro-tag">季度故事长卷</span>
+              <span class="micro-tag">我们家厨房与衣橱</span>
+              <span class="micro-tag">农历纪念日与日程</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. 更多彩蛋（紧凑一排，不抢主戏） -->
+    <section class="section" aria-labelledby="extrasHeading">
+      <div class="section-head">
+        <div>
+          <h2 id="extrasHeading" class="section-title">顺手装进来的小彩蛋</h2>
+          <p class="section-sub">默认收进「更多入口」不打扰日常记录，想用的时候随时打开。</p>
+        </div>
+      </div>
+
+      <div class="extras-strip">
+        <div class="extra-tile">
+          <img src="assets/plush-feeds.webp" alt="订阅毛绒耳机图标" width="42" height="42" />
+          <div>
+            <h3 class="extra-title">订阅好内容 · B 站与小宇宙</h3>
+            <p class="extra-desc">
+              汇集 18 个常用资讯源与每日早报，支持 B 站看视频、小宇宙锁屏听播客看带图笔记，收藏和稍后再看自动同步。
+            </p>
+          </div>
+        </div>
+
+        <div class="extra-tile">
+          <img src="assets/plush-game.webp" alt="单机游戏毛绒手柄图标" width="42" height="42" />
+          <div>
+            <h3 class="extra-title">8 款纯原生 3D 离线游戏 &amp; 家族周榜</h3>
+            <p class="extra-desc">
+              毛绒战棋、合成大橙子、火锅三配、暖橙 2048、暖木块拼图、青瓷麻将叠叠消、暖橙方块与橘园小扫雷，支持每日同种子挑战与家庭小圈子周榜，不联网也能随时开局。
+            </p>
+          </div>
+        </div>
+
+        <div class="extra-tile">
+          <img src="assets/plush-news.webp" alt="桌面小组件图标" width="42" height="42" />
+          <div>
+            <h3 class="extra-title">桌面小组件</h3>
+            <p class="extra-desc">
+              「本月支出」随时看预算余量与超支提醒，「橙子快记」在手机桌面一点就能说一句或拍小票。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 隐私与本地优先原则 -->
+    <section id="principles" class="section" aria-labelledby="principlesHeading">
+      <div class="section-head">
+        <div>
+          <h2 id="principlesHeading" class="section-title">你的生活记录，只属于你自己</h2>
+          <p class="section-sub">默认留在手机里，不登录也能完整使用，随时可以打包带走。</p>
+        </div>
+      </div>
+
+      <div class="principles-grid">
+        <div class="principle-card">
+          <span class="principle-num mono">01</span>
+          <h3 class="principle-title">先存本机，断网也能记</h3>
+          <p class="principle-desc">
+            不登录就能用全套核心功能，所有记录默认留在手机里；随时可一键导出完整备份包，连同手帐照片一起带走。
+          </p>
+        </div>
+
+        <div class="principle-card">
+          <span class="principle-num mono">02</span>
+          <h3 class="principle-title">AI 只打草稿，不擅自记账</h3>
+          <p class="principle-desc">
+            拍好的小票在你点「识别」前绝不上传，识别后只生成待确认票根；你核对完亲手撕票才会真正入账。
+          </p>
+        </div>
+
+        <div class="principle-card">
+          <span class="principle-num mono">03</span>
+          <h3 class="principle-title">一键小眼睛，人前不尴尬</h3>
+          <p class="principle-desc">
+            打开小眼睛，账本、家庭账本、时间线、手帐关联账目、橙子回答乃至导出的长图和表格，金额都会统一隐藏。
+          </p>
+        </div>
+
+        <div class="principle-card">
+          <span class="principle-num mono">04</span>
+          <h3 class="principle-title">可选云同步，仅本人可见</h3>
+          <p class="principle-desc">
+            登录账号即可在手机和平板之间自动同步，每位用户的记录严格隔离，手帐照片也只对你自己的账号开放。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 折叠式上手指南 & 更新日志 -->
+    <section id="guide" class="section" aria-labelledby="docsHeading">
+      <div class="section-head">
+        <div>
+          <h2 id="docsHeading" class="section-title">上手指南与版本记录</h2>
+          <p class="section-sub">第一次安装或升级看这里，按需展开。</p>
+        </div>
+      </div>
+
+      <div class="accordion-stack">
+        <!-- 折叠 1：上手指南 -->
+        <details class="fold-card" id="guideDetails" open>
+          <summary>
+            <div class="fold-summary-left">
+              <img src="assets/plush-sync.webp" alt="" width="34" height="34" />
+              <div>
+                <h3 class="fold-title">新手上手指南（安装 · 填密钥 · 同步与家庭账本）</h3>
+                <p class="fold-subtitle">3 分钟装好，含微信打开提示与 iOS 说明</p>
+              </div>
+            </div>
+            <span class="fold-chevron" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </span>
+          </summary>
+
+          <div class="fold-content">
+            <div class="guide-steps">
+              <div class="guide-step">
+                <h4><span class="step-idx">1</span>下载并安装安卓版</h4>
+                <p>
+                  点页面顶部的「下载安卓版」或直接扫二维码获取最新安装包。
+                  若在微信里点开本页，请点右上角「在浏览器中打开」再下载；后续出新版可直接覆盖安装，手机里的记录不会丢失。
+                </p>
+              </div>
+
+              <div class="guide-step">
+                <h4><span class="step-idx">2</span>填入 AI 与搜片密钥（仅存本机）</h4>
+                <p>
+                  在「设置 → AI 助手与记账」里选 <strong>DeepSeek</strong> 或 <strong>智谱 GLM 套餐</strong>，填入自己的密钥就能开启识票和橙子对话；
+                  在「设置 → 凭据」填入 <strong>TMDB 令牌</strong> 即可在线搜电影和剧集（不填也能手动记录）。
+                </p>
+              </div>
+
+              <div class="guide-step">
+                <h4><span class="step-idx">3</span>手机平板同步与家庭账本（可选）</h4>
+                <p>
+                  在「设置 → 账号与同步」登录后，手机和平板会自动同步账本、影视/动漫墙、手帐（含照片）与订阅收藏。
+                  家庭账本由户主生成 24 小时一次性邀请码，家人粘贴即可加入，和个人账完全分开。
+                </p>
+              </div>
+
+              <div class="guide-step">
+                <h4><span class="step-idx">4</span>日常升级与 iOS 说明</h4>
+                <p>
+                  在 App 里打开「设置 → 关于 Orange → 检查更新」，有新版会直接提醒你下载。
+                  <strong>iOS 版</strong>暂未上架 App Store，目前仅面向身边亲友通过自签安装体验（需每 7 天续签，暂不含桌面小组件）。
+                </p>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <!-- 折叠 2：更新日志 -->
+        <details class="fold-card" id="changelog">
+          <summary>
+            <div class="fold-summary-left">
+              <img src="assets/plush-theme.webp" alt="" width="34" height="34" />
+              <div>
+                <h3 class="fold-title">版本更新日志</h3>
+                <p class="fold-subtitle">看看 Orange 一路新增了哪些好用功能</p>
+              </div>
+            </div>
+            <span class="fold-chevron" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </span>
+          </summary>
+
+          <div class="fold-content">
+            <div class="changelog-list" id="changelogList">
+              <article class="release-item">
+                <div class="release-head">
+                  <span class="release-ver tnum">v1.31.1</span>
+                  <h4 class="release-title">全站表单改用底部面板、百宝箱小屏瘦身与细节打磨</h4>
+                </div>
+                <ul class="release-ul">
+                  <li>全站 13 处表单与输入弹窗统一改为底部面板（含预算、储蓄目标、存一笔、分类与账户管理、合集、集数进度等），键盘自动避让、小屏大字不溢出。</li>
+                  <li>修复家庭账本「统计与目标」双顶部抓手；购物清单「最近已买再来一份」与「清理 30 天前已买」补齐明细预览与二次确认。</li>
+                  <li>移除生活百宝箱底部重复开关并收紧小屏高度；天气城市搜索升级为票根骨架屏。</li>
+                </ul>
+              </article>
+
+              <article class="release-item">
+                <div class="release-head">
+                  <span class="release-ver tnum">v1.31.0</span>
+                  <h4 class="release-title">「我们家」上线家庭厨房、家庭衣橱、农历纪念日与居家协同</h4>
+                </div>
+                <ul class="release-ul">
+                  <li>「我们家」新增家庭厨房（单管理员管菜推单 + 成员点菜评价）、家庭衣橱（翻衣柜、90 天闲置提醒、AI 识衣与 AI 搭一套、穿搭打卡）、家庭购物清单（地点分组与认领）与家庭日程。</li>
+                  <li>个人与家庭纪念日原生支持 1900–2100 农历历法与三列农历滚轮，同步支持闰月与腊月三十小月回退。</li>
+                </ul>
+              </article>
+
+              <article class="release-item">
+                <div class="release-head">
+                  <span class="release-ver tnum">v1.30.0</span>
+                  <h4 class="release-title">橙子游乐厅上新深度策略作「毛绒战棋」</h4>
+                </div>
+                <ul class="release-ul">
+                  <li>全新上线第 8 款原生 3D 离线精品「毛绒战棋」：6×6 胡桃木棋盘、6 只毛绒角色、40 张战术牌、16 枚徽章与 3 幕首领战，支持实时推演、时光怀表回溯与每日同种子挑战。</li>
+                </ul>
+              </article>
+
+              <article class="release-item">
+                <div class="release-head">
+                  <span class="release-ver tnum">v1.29.0</span>
+                  <h4 class="release-title">家庭影院体验深挖、7 款原生 3D 游乐厅与家族周榜</h4>
+                </div>
+                <ul class="release-ul">
+                  <li>家庭影院新增纯本地「今晚抽签 / 类型时长速筛」、播完自动轻提示一键同步影视墙与时间线、在追剧集新集红点提醒、跳过片头片尾记忆、防误触锁屏按钮及 MatePad 右侧选集抽屉。</li>
+                  <li>橙子游乐厅扩充至 7 款纯原生 3D 离线精品：新增暖木块拼图、青瓷麻将叠叠消、暖橙方块与橘园小扫雷。</li>
+                  <li>全量上线「每日同种子挑战」与「家庭小圈子周榜」，未登录纯离线单机照常游玩。</li>
+                </ul>
+              </article>
+
+              <article class="release-item">
+                <div class="release-head">
+                  <span class="release-ver tnum">v1.28.1</span>
+                  <h4 class="release-title">安卓早 9 点定时静默提醒与云端 27 工具配置同步</h4>
+                </div>
+                <ul class="release-ul">
+                  <li>安卓端「每日简报提醒」升级为纯原生定时排程（支持重启或升级后自动恢复）：仅当天有纪念日、7 天冷静期到期、信用卡还款日或周期账单到期时于早上 9:00 发一条静默提醒，按日去重且严格跟随小眼睛脱敏。</li>
+                  <li>云端橙子配置快照同步至 v2（全部 27 项本机工具），与新版 App 能力完全对齐。</li>
+                </ul>
+              </article>
+
+              <article class="release-item">
+                <div class="release-head">
+                  <span class="release-ver tnum">v1.28.0</span>
+                  <h4 class="release-title">橙子全域 27 工具、今日简报与「我们家」聚合空间</h4>
+                </div>
+                <ul class="release-ul">
+                  <li>橙子本机工具扩容至 27 个：新增纪念日、旅行足迹、拥有好物/冷静期查询与确认卡，家庭账本与白名单家庭影院只读查询，以及一句串查多模块的「主题复盘」票根卡。</li>
+                  <li>新增纯本地 0 AI「今日橙子简报」票根与可选安卓每日静默提醒（纪念日、冷静期到期、还款日、周期账单与预算预警），严格遵循小眼睛脱敏。</li>
+                  <li>上线「我们家」聚合空间与「一起看过」家庭共同片单：汇总家庭预算与储蓄目标、共同纪念日、旅行足迹与共享推荐片单，并与家庭账本双向一键互跳。</li>
+                  <li>新增纯本地「季度 / 专题故事长卷」高清票根存图与「时光照片墙」按月瀑布流视图，支持灯箱缩放并直达当天时间线与原手帐。</li>
+                </ul>
+              </article>
+
+              <article class="release-item">
+                <div class="release-head">
+                  <span class="release-ver tnum">v1.27.1</span>
+                  <h4 class="release-title">修复收藏等底部操作提示不自动消失的问题</h4>
+                </div>
+                <ul class="release-ul">
+                  <li>修复订阅页收藏/稍后再看、共享到家庭账本、外链复制与权限提示等带快捷按钮的底部提示在弹出后不自动消失的问题，并优化连点时自动替换旧提示不排队。</li>
+                </ul>
+              </article>
+
+              <article class="release-item">
+                <div class="release-head">
+                  <span class="release-ver tnum">v1.27.0</span>
+                  <h4 class="release-title">橙子游乐厅全面焕新：三款纯原生 3D 解压小游戏</h4>
+                </div>
+                <ul class="release-ul">
+                  <li>全新上线「火锅三配」：3D 红油铜锅 2D 物理捞菜三消，新增微辣/冰霜/盲盒/菌汤浓雾/滚烫加急等主题锅底关卡，每通关一锅三选一「火锅秘籍」永久强化，搭配撤回、搅锅、捞出与凑齐神技。</li>
+                  <li>全面重制「合成大橙子」：阳光果园玻璃果缸搭配 10 级真实 3D 滚动水果与爆汁连合特效，新增 10 级进化图鉴进度与轻晃、切小果、换水果三枚果园道具。</li>
+                  <li>全面重制「暖橙 2048」：胡桃木工坊内凹棋盘搭配 3D 倒角琥珀方块与真实平滑滑行动画，新增敲碎与互换战术道具及大数锻造里程碑补给，离线最高分与残局自动存本机。</li>
+                </ul>
+              </article>
+
+              <article class="release-item">
+                <div class="release-head">
+                  <span class="release-ver tnum">v1.26.0</span>
+                  <h4 class="release-title">橙子 AI 提速、家庭影院自动切线与生活入口直达</h4>
+                </div>
+                <ul class="release-ul">
+                  <li>橙子助手体验提质：长期记忆按当前话题自动提权、更早轮次冗长上下文自动精简，多个只读查询可同轮并行执行，复合提问响应更快更连贯。</li>
+                  <li>家庭影院播放器支持多清晰度线路自动容灾：主线路不可用时自动切换备用线路并保留断点进度，错误页支持一键刷新直链或快捷切线。</li>
+                  <li>生活百宝箱优化高频直达：白名单家庭将「家庭影院」提至日常逛逛首位，抽屉内可直接开关顶部固定栏，副页签支持一键回时间线。</li>
+                </ul>
+              </article>
+
+              <article class="release-item is-hidden" data-older="true">
+                <div class="release-head">
+                  <span class="release-ver tnum">v1.25.0</span>
+                  <h4 class="release-title">多图批量记账、账单补录与账户一键平账</h4>
+                </div>
+                <ul class="release-ul">
+                  <li>售票处、系统相册多选分享与橙子对话支持一次选入最多 9 张消费凭证，汇总批量确认入账并自动标记疑似重复。</li>
+                  <li>微信与支付宝账单导入体验统一：支持商户关键词记忆自动分类、预览页点改分类、AI 批量猜未分类与同日同金额防重提醒。</li>
+                  <li>账本页四格快捷入口实时显示净资产与待报销金额（遵循小眼睛打码）；资产账户新增「平账」，输入真实余额自动生成可追溯校准流水。</li>
+                </ul>
+              </article>
+
+              <article class="release-item is-hidden" data-older="true">
+                <div class="release-head">
+                  <span class="release-ver tnum">v1.18.0</span>
+                  <h4 class="release-title">橙子更懂你的记录，浅色深色随心切换</h4>
+                </div>
+                <ul class="release-ul">
+                  <li>在橙子对话里直接拍小票或选相册发图记账；支持帮你查影视墙、动漫墙、翻手帐并按备注关键词找账单。</li>
+                  <li>新增手动切换浅色、深色或跟随系统主题，账本支持查看收支趋势，全站支持一次搜齐所有记录。</li>
+                  <li>订阅内容支持一键写进手帐；生活时间线支持直跳指定日期与回看「去年今日」。</li>
+                  <li>动漫墙和自定义账户、分类支持多设备同步；播客、B 站和小游戏的声音会自动切换不打架。</li>
+                </ul>
+              </article>
+
+              <article class="release-item">
+                <div class="release-head">
+                  <span class="release-ver tnum">v1.17.0</span>
+                  <h4 class="release-title">收藏更好找，手帐能存成图片</h4>
+                </div>
+                <ul class="release-ul">
+                  <li>收藏和稍后再看支持按标题搜索与来源筛选，订阅条目长按可「交给橙子」整理。</li>
+                  <li>新手帐新增 5 套预设模板与 51 枚立体贴纸，点「存成图片」一键存进相册 Orange 相簿。</li>
+                  <li>文章页支持正文阅读模式与调字号；B 站竖版视频支持竖屏全屏。</li>
+                </ul>
+              </article>
+
+              <article class="release-item">
+                <div class="release-head">
+                  <span class="release-ver tnum">v1.16.0</span>
+                  <h4 class="release-title">订阅里能收藏、能稍后再看了</h4>
+                </div>
+                <ul class="release-ul">
+                  <li>订阅条目支持长按收进「收藏」或「稍后再看」，文章与 B 站/小宇宙播放页同样一键收纳。</li>
+                  <li>收藏与稍后再看随账号跨手机和平板同步，移除支持底部一键撤销。</li>
+                </ul>
+              </article>
+
+              <article class="release-item is-hidden" data-older="true">
+                <div class="release-head">
+                  <span class="release-ver tnum">v1.15.0</span>
+                  <h4 class="release-title">生活里多了「订阅」，播客切出去也接着播</h4>
+                </div>
+                <ul class="release-ul">
+                  <li>上线 18 个公开内容源与 Readhub 每日早报，接入小宇宙锁屏后台播放与带图单集笔记。</li>
+                  <li>B 站并入订阅，支持热门、全站榜、搜索与粘贴分享链接直接播。</li>
+                </ul>
+              </article>
+
+              <article class="release-item is-hidden" data-older="true">
+                <div class="release-head">
+                  <span class="release-ver tnum">v1.14.0</span>
+                  <h4 class="release-title">橙子坐到底栏中间，记账查账都找它</h4>
+                </div>
+                <ul class="release-ul">
+                  <li>统一为唯一助手入口，支持本地查账、查预算与周期账单，AI 记账只出草稿确认后入账。</li>
+                  <li>小眼睛开启时，橙子按账本回答的内容整段遮罩，不泄露金额。</li>
+                </ul>
+              </article>
+
+              <article class="release-item is-hidden" data-older="true">
+                <div class="release-head">
+                  <span class="release-ver tnum">v1.13.0</span>
+                  <h4 class="release-title">预算能按分类设，月底有回顾</h4>
+                </div>
+                <ul class="release-ul">
+                  <li>支持为餐饮、交通等分类单独设上限，花到八成提醒并在桌面小组件同步提示。</li>
+                  <li>新增「月度回顾」票根长图，记账支持按历史备注自动记住偏好分类。</li>
+                </ul>
+              </article>
+
+              <article class="release-item is-hidden" data-older="true">
+                <div class="release-head">
+                  <span class="release-ver tnum">v1.12.0</span>
+                  <h4 class="release-title">房租、订阅不用每月手记了</h4>
+                </div>
+                <ul class="release-ul">
+                  <li>新增周期账单（月/周/年），到期先出提醒票，确认才入账；同步支持智谱 GLM 套餐与推理强度选择。</li>
+                </ul>
+              </article>
+            </div>
+
+            <div class="changelog-more">
+              <button id="btnToggleOlder" class="btn btn-subtle" type="button">展开更早版本（v1.15 – v1.12）</button>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/orange-icon.webp" alt="Orange 应用图标" width="28" height="28" />
+        <span><strong>Orange</strong> · 个人生活记录票根册</span>
+      </div>
+      <div class="tnum">
+        小圈子自用 · 当前最新版 <strong id="footerVersion">v1.31.1</strong> ·
+        <a href="guide/" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">指南</a> ·
+        <a href="privacy/" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">隐私协议</a> ·
+        <a href="dl/" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">下载直达</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 扫码放大弹层 -->
+  <div class="modal-backdrop" id="qrModal" role="dialog" aria-modal="true" aria-labelledby="qrModalTitle">
+    <div class="modal-sheet modal-sheet-poster">
+      <h3 id="qrModalTitle">扫码下载 &amp; 分享海报</h3>
+      <p>手机长按海报即可保存相册发微信群/朋友圈，也可直接扫码下载安卓最新版。</p>
+      <div class="modal-poster-wrap">
+        <img src="assets/orange-share-poster.png?v=17a498f4" alt="Orange 分享海报（含安卓下载二维码）" width="1080" height="1440" />
+      </div>
+      <div class="modal-actions">
+        <a class="btn btn-primary" href="assets/orange-share-poster.png" download="Orange-分享海报.png">保存海报</a>
+        <button id="btnModalCopy" class="btn btn-outline" type="button">复制链接</button>
+        <button id="btnCloseQr" class="btn btn-outline" type="button">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 微信内置浏览器引导弹层 -->
+  <div class="modal-backdrop" id="wechatModal" role="dialog" aria-modal="true" aria-labelledby="wechatModalTitle">
+    <div class="wechat-arrow" aria-hidden="true">点右上角 ••• 在浏览器打开 ↗</div>
+    <div class="modal-sheet">
+      <h3 id="wechatModalTitle">微信内暂不支持直接下载</h3>
+      <p>
+        请点击右上角 <strong>•••</strong>，选择<strong>「在默认浏览器中打开」</strong>后再点下载；
+        也可以先复制链接，粘贴到手机浏览器里打开。
+      </p>
+      <div class="modal-actions">
+        <button id="btnWechatCopy" class="btn btn-primary" type="button">复制下载链接</button>
+        <button id="btnCloseWechat" class="btn btn-outline" type="button">知道了</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=08e029df" defer></script>
+</body>
+</html>
