@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="day">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="description" content="Orange 隐私协议与数据说明：本地优先存储、可选云同步、自备 AI 与 TMDB 密钥边界、通知识草稿仅本机解析、家庭共享边界与数据导出/删除方式。" />
+  <meta name="theme-color" content="#F5EFE6" id="metaThemeColor" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="隐私协议 · Orange 个人生活记录票根册" />
+  <meta property="og:description" content="本地优先、不接广告、不售卖数据，清楚交代每一份记录和权限去了哪里。" />
+  <meta property="og:image" content="https://txc1224.github.io/orange-site/assets/og-cover.png" />
+  <meta property="og:url" content="https://txc1224.github.io/orange-site/privacy/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Orange 隐私协议" />
+  <meta name="twitter:description" content="本地优先、不接广告、数据归你所有。" />
+  <meta name="twitter:image" content="https://txc1224.github.io/orange-site/assets/og-cover.png" />
+  <title>隐私协议 · Orange</title>
+  <link rel="icon" type="image/png" href="../assets/favicon.png" />
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
+  <link rel="stylesheet" href="../styles.css?v=6b31075b" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav-pill" aria-label="隐私协议导航">
+      <a class="brand-link" href="../">
+        <img class="brand-icon" src="../assets/plush-orange.webp" alt="Orange 毛绒橙子图标" width="34" height="34" />
+        <span class="brand-wordmark">
+          <span class="brand-name">Orange</span>
+          <span class="brand-tag">隐私协议</span>
+        </span>
+      </a>
+
+      <div class="nav-links">
+        <a href="#storage">存储与同步</a>
+        <a href="#third-party">第三方能力</a>
+        <a href="#permissions">系统权限</a>
+        <a href="#control">导出与删除</a>
+      </div>
+
+      <div class="nav-controls">
+        <a class="icon-toggle" href="../guide/" title="查看上手指南">
+          <span class="toggle-label">指南</span>
+        </a>
+        <button id="btnThemeToggle" class="icon-toggle" type="button" aria-pressed="false" title="切换日场 / 夜场">
+          <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+          <span class="toggle-label" id="themeLabel">切夜场</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="subpage-hero">
+      <div class="hero-badges">
+        <a class="pill-badge" href="../" style="text-decoration:none;">← 返回官网首页</a>
+        <span class="pill-badge version-pill">最近更新：2026-12-23</span>
+      </div>
+      <h1 class="subpage-title">隐私协议与数据说明</h1>
+      <p class="subpage-desc">
+        Orange 是面向个人及身边小圈子的本地优先生活记录应用。我们不接广告 SDK、不做用户画像、不售卖或出租你的任何数据。下面用平实语言把数据的存放位置、权限用途和你的控制权全部摊开说清楚。
+      </p>
+      <div class="guide-toc" role="navigation" aria-label="章节跳转">
+        <a class="guide-toc-pill" href="#storage">1. 数据存在哪里</a>
+        <a class="guide-toc-pill" href="#third-party">2. AI 与第三方接口</a>
+        <a class="guide-toc-pill" href="#permissions">3. 权限与本地解析</a>
+        <a class="guide-toc-pill" href="#family">4. 家庭共享与隐私打码</a>
+        <a class="guide-toc-pill" href="#control">5. 导出、删除与联系</a>
+      </div>
+    </section>
+
+    <div class="guide-sections">
+      <article id="storage" class="guide-panel">
+        <div class="guide-panel-head">
+          <span class="step-idx">1</span>
+          <div>
+            <h2>数据默认存在本机，云同步完全可选</h2>
+            <p>不登录账号也能完整使用记账、手帐、影视/动漫墙、纪念日、旅行足迹与买物清单。</p>
+          </div>
+        </div>
+        <div class="guide-grid-2">
+          <div class="guide-mini-card">
+            <h3>本机存储</h3>
+            <ul>
+              <li>业务记录保存在设备私有数据库（Drift / SQLite）中，其他普通应用无法读取。</li>
+              <li>AI 模型密钥、TMDB 令牌及登录会话凭据存放在系统安全存储（Android Keystore / iOS Keychain）中。</li>
+              <li>手帐照片、离线缓存等文件均存放在 App 私有目录，默认不会随意公开暴露。</li>
+            </ul>
+          </div>
+          <div class="guide-mini-card">
+            <h3>可选云端同步</h3>
+            <ul>
+              <li>仅当你主动注册并登录账号后，个人数据才会同步到 Supabase 云端数据库。</li>
+              <li>所有个人表均启用行级访问控制（RLS），按账号 ID 严格隔离，他人无法读取你的记录。</li>
+              <li>手帐照片上传至私有存储桶（<code>orange-journal-photos</code>），同样按账号隔离访问。</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <article id="third-party" class="guide-panel">
+        <div class="guide-panel-head">
+          <span class="step-idx">2</span>
+          <div>
+            <h2>自备密钥与第三方服务边界</h2>
+            <p>Orange 不托管、不代理你的 AI 或影视密钥，仅在你主动触发相关功能时直连对应服务。</p>
+          </div>
+        </div>
+        <ol class="guide-ol">
+          <li><strong>AI 对话与小票/截图识别</strong>：使用你在设置中自填的 DeepSeek 或 GLM 密钥直接请求对应服务商。发给模型的内容仅限于你当前输入的问题、主动选择识别的图片，以及必要的分类/账户名称和由你确认保存的长期记忆。</li>
+          <li><strong>AI 只出草稿，不静默入账</strong>：识别账单、撰写手帐、提议记住偏好均只生成待确认草稿，必须由你点击确认后才会写入数据库。</li>
+          <li><strong>影视 / 动漫 / 订阅 / 天气</strong>：影视检索直连 TMDB（<code>api.tmdb.org</code>）；动漫与 B 站内容经由 Orange 轻量转发函数读取公开元数据（不附带你的个人账本或手帐信息）；天气查询仅使用你手动选择的城市。</li>
+          <li><strong>版本更新检查</strong>：点「检查更新」时仅读取公开发布的 <code>changelog.json</code> 与安装包地址，不上传设备指纹或个人记录。</li>
+        </ol>
+      </article>
+
+      <article id="permissions" class="guide-panel">
+        <div class="guide-panel-head">
+          <span class="step-idx">3</span>
+          <div>
+            <h2>系统权限与本机隐私处理</h2>
+            <p>每一项权限都只在对应功能开启时使用，拒绝后不影响其他核心记录。</p>
+          </div>
+        </div>
+        <div class="guide-grid-2">
+          <div class="guide-mini-card">
+            <h3>Android 支付通知识草稿（可选）</h3>
+            <ul>
+              <li>默认关闭，需你手动在设置页开启并授予「通知使用权」。</li>
+              <li>仅在本机解析微信/支付宝支付成功通知的金额、时间与商户，暂存为待确认草稿。</li>
+              <li><strong>不上传原始通知文本，也不自动入账。</strong></li>
+            </ul>
+          </div>
+          <div class="guide-mini-card">
+            <h3>相册、分享与网络</h3>
+            <ul>
+              <li><strong>相册 / 文件选择</strong>：用于选取小票、手帐照片或导入/恢复备份文件。</li>
+              <li><strong>保存图片到相册</strong>：仅在你主动点击「存成图片」（手帐、回顾、旅行票根、橙子来信）时写入 <code>Orange</code> 相册。</li>
+              <li><strong>系统分享接收图片</strong>：从其他应用分享图片到售票处时仅先存本机预览，必须由你点击「识别」才会发送给模型。</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <article id="family" class="guide-panel">
+        <div class="guide-panel-head">
+          <span class="step-idx">4</span>
+          <div>
+            <h2>家庭共享空间与小眼睛隐私保护</h2>
+            <p>个人空间与家庭空间严格分离，避免无意间泄露私人消费与记录。</p>
+          </div>
+        </div>
+        <ol class="guide-ol">
+          <li><strong>独立空间与创建者权限</strong>：家庭账本、家庭纪念日、家庭旅行足迹与个人记录彼此独立；仅在你主动确认「共享到家庭」后才会复制到家庭空间，成员可读，仅创建者本人可编辑或删除。</li>
+          <li><strong>不泄露个人流水</strong>：家庭旅行足迹只展示地点、日期与备注，绝不读取或汇总任何成员的个人账单花费。</li>
+          <li><strong>小眼睛金额打码</strong>：开启金额隐藏后，账本、家庭账本、时间线、搜索、助手卡片、周/月/年回顾、旅行票根、橙子来信以及导出的图片/CSV 均会同步脱敏金额。</li>
+        </ol>
+      </article>
+
+      <article id="control" class="guide-panel">
+        <div class="guide-panel-head">
+          <span class="step-idx">5</span>
+          <div>
+            <h2>你的数据导出、删除与协议更新</h2>
+            <p>数据归你所有，你随时可以把全部记录带走或清空。</p>
+          </div>
+        </div>
+        <ol class="guide-ol">
+          <li><strong>完整导出与备份</strong>：在「设置 → 备份与恢复」中可导出包含账本、手帐及照片、影视/动漫、储蓄目标、长期记忆、橙子来信、纪念日、旅行足迹、买物清单与观影记录的 v6 Zip 备份包，也可单独导出账单 CSV。</li>
+          <li><strong>删除本机与云端数据</strong>：在各功能页可直接删除单条记录或移除家庭共享；在系统设置中清除应用数据/卸载即可删除本机数据。如需彻底注销并删除云端账号与同步数据，可通过下方方式联系项目维护者处理。</li>
+          <li><strong>协议变更</strong>：如后续新增涉及权限或数据流向的功能，我们会同步更新本页面顶部日期并在 App「关于 Orange」中说明。</li>
+        </ol>
+        <div class="guide-callout">
+          <strong>联系与反馈：</strong>本应用为个人与小圈子自用项目，如有隐私疑问、数据删除请求或问题反馈，请通过 GitHub 仓库 Issue 或联系分享安装包给你的维护者：
+          <a href="https://github.com/txc1224/orange-site/issues" rel="noopener">github.com/txc1224/orange-site</a>。
+        </div>
+      </article>
+    </div>
+
+    <div class="guide-bottom-cta">
+      <a class="btn btn-primary" href="../dl/">下载最新版</a>
+      <a class="btn btn-outline" href="../guide/">查看上手指南</a>
+      <a class="btn btn-outline" href="../">返回官网首页</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="../assets/plush-orange.webp" alt="" width="28" height="28" />
+        <span><strong>Orange</strong> · 个人生活记录票根册</span>
+      </div>
+      <div class="footer-meta">
+        小圈子自用 · <a href="../" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">首页</a> · <a href="../guide/" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">指南</a> · <a href="../dl/" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">下载页</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const btn = document.getElementById('btnThemeToggle');
+      const label = document.getElementById('themeLabel');
+      const icon = document.getElementById('themeIcon');
+      const meta = document.getElementById('metaThemeColor');
+      function applyTheme(t) {
+        const theme = t === 'night' ? 'night' : 'day';
+        const isNight = theme === 'night';
+        document.documentElement.setAttribute('data-theme', theme);
+        if (meta) meta.setAttribute('content', isNight ? '#120E0C' : '#F5EFE6');
+        btn.setAttribute('aria-pressed', String(isNight));
+        label.textContent = isNight ? '切日场' : '切夜场';
+        icon.innerHTML = isNight
+          ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>'
+          : '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>';
+        try { localStorage.setItem('orange-site-theme', theme); } catch (_) {}
+      }
+      let saved = 'day';
+      try {
+        saved = localStorage.getItem('orange-site-theme')
+          || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'day');
+      } catch (_) {}
+      applyTheme(saved);
+      btn.addEventListener('click', () => {
+        applyTheme(document.documentElement.getAttribute('data-theme') === 'night' ? 'day' : 'night');
+      });
+    })();
+  </script>
+</body>
+</html>
